@@ -1,1 +1,14 @@
 # Flashcards
+
+This plugin can:
+
+- Add flashcards
+- Edit them
+- Review them like a [Leitner box](https://en.wikipedia.org/wiki/Leitner_system)
+- Automatically import .txt files with flashcards on the ```koreader``` folder [^1] [^3]
+
+[^1]: The txt file should follow some rules, this is: 1) That the file is called "import.txt", 2) That there's 3 fields: one that corresponds to the ```back```, another for the ```box``` value and another for the ```front``` [^2], and 3) That they are in the following order separated by commas: ```back,box,front``` (this is because of ```ftcsv.lua``` organizing fields in alphabetical order).
+
+[^2]: It is recommended for ```box``` to always be 1
+
+[^3]: Just save yourself some trouble.
