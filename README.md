@@ -12,7 +12,7 @@ To download:
 
 - Please click the green ```Code``` button at the right corner and then click on Download ZIP
 - Uncompress the file.
-- Rename it to ```flashcardViewer.koplugin'''' or whatever folder name you want as long as it ends on ```*.koplugin```
+- Rename it to ```flashcardViewer.koplugin`` or whatever folder name you want as long as it ends on ```*.koplugin```
 - Move it to your ```koreader/plugins``` folder
 - Start KOReader
 - Enjoy!
