@@ -14,7 +14,7 @@ To download:
 - Uncompress the file.
 - Rename it to ```flashcardViewer.koplugin``` or whatever folder name you want as long as it ends on ```*.koplugin```
 - Move it to your ```koreader/plugins``` folder
-- Start KOReader
+- Start KOReader and click on the Tools menu. You should find a menu called ```Flashcard Utilities``` on the second page.
 - Enjoy!
 
 [^1]: The txt file should follow some rules, this is: 1) That the file is called "import.txt", 2) That there's 3 fields: one that corresponds to the ```back```, another for the ```box``` value and another for the ```front``` [^2], and 3) That they are in the following order separated by commas: ```back,box,front``` (this is because of ```ftcsv.lua``` organizing fields in alphabetical order).
