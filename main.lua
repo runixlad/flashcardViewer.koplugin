@@ -18,6 +18,7 @@ local ImageViewer = require("ui/widget/imageviewer")
 local PathChooser = require("ui/widget/pathchooser")
 local Blitbuffer = require("ffi/blitbuffer")
 local ImageWidget = require("ui/widget/imagewidget")
+local Font = require("ui/font")
 local Device = require("device")
 local Screen = Device.screen
 local LuaSettings = require("luasettings")
@@ -34,8 +35,14 @@ local IMAGE_PATH = "/resources/koreader.png"
 G_reader_settings:readSetting("flashcard_background", false)
 G_reader_settings:readSetting("flashcard_background_path", IMAGE_PATH)
 
+-- Original font "infofont" 25
+
+local viewer_font = "infofont" 
+
+local font_size = 25
+
 -- REALLY IMPORTANT LEGACY LUA FUNCTIONS
--- This shit is older that this plugin for the most part
+-- This stuff is older than this plugin for the most part
 
 function addFlashcard(front2, back2, box2)
     box = box2 or "1"
@@ -73,6 +80,8 @@ else
     waste = 2+2
 end
 end
+
+-- guardar = save
 
 function guardar(tabla, archivo)
     local fileOutput = ftcsv.encode(tabla)
@@ -246,6 +255,18 @@ function FlashcardViewer:addToMainMenu(menu_items)
             end,
         },
         {
+            text = _("Flashcard stats"),
+            callback = function()
+                local box_1, box_2, box_3, box_4, box_5, box_6, box_7, other_cards = countSilent()
+                local popup = InfoMessage:new({
+                    --Statistics\n\n
+                    text = _("Box 1: "..box_1.." cards \nBox 2: "..box_2.." cards \nBox 3: "..box_3.." cards\nBox 4: "..box_4.." cards\nBox 5: "..box_5.." cards\nBox 6: "..box_6.." cards \nBox 7: "..box_7.." cards"),
+                    alignment = "center",
+                })
+                UIManager:show(popup)
+            end,
+        },
+        {
             text = _("Settings"),
             sub_item_table = {
             {
@@ -265,8 +286,8 @@ function FlashcardViewer:addToMainMenu(menu_items)
             {
                 text = _("Choose background"),
                 callback = function()
-                    --G_reader_settings:readSetting("flashcard_background_path", IMAGE_PATH)
-                    local last_path = know_background_last_path(IMAGE_PATH)
+                    local bg_image = G_reader_settings:readSetting("flashcard_background_path")
+                    local last_path = know_background_last_path(bg_image)
                     local path_chooser = PathChooser:new{
                         select_directory = false,
                         path = last_path,
@@ -434,6 +455,7 @@ function FlashcardViewer:study(caja)
     button_dialog2 = ButtonDialog:new{
         title = _("box " .. flashcard[key].box .. " • " .. remaining.." cards left".."\n\n" .. flashcard[key].front.."\n"),
         title_align = "left",
+        info_face = Font:getFace(viewer_font,font_size),
         tap_close_callback = function()
             if background_boolean == true then
             --background_widget.hide = true
@@ -448,6 +470,7 @@ function FlashcardViewer:study(caja)
             back_dialog = ButtonDialog:new{
                 title = _("box " .. flashcard[key].box .. " • " .. remaining.." cards left".."\n\n" .. flashcard[key].front.."\n──────────────\n"..flashcard[key].back.."\n"),
                 title_align = "left",
+                info_face = Font:getFace(viewer_font,font_size),
                 buttons = {
                     {
                     {
@@ -806,7 +829,7 @@ function FlashcardViewer:inputScreen()
                 text = _("Add"),
                 callback = function()
                     local fields = the_input:getFields()
-                    --UIManager:close(the_input)
+                    UIManager:close(the_input)
                     addFlashcard(fields[1],fields[2])
                     local popup = InfoMessage:new({
                         text = _(fields[1] .. "\n" .. fields[2]),
@@ -956,6 +979,45 @@ function FlashcardViewer:editScreen(front)
                         text = _(fields[1] .. "\n" .. fields[2]),
                     })
                     UIManager:show(popup)
+                end,
+            },
+            {
+                text = _("Box"),
+                callback = function()
+                local boxInput
+                    boxInput = InputDialog:new{
+                        title = _("Send this card to box..."),
+                        input = "",
+                        input_hint = _("1-7"),
+                        buttons = {
+                            {
+                                {
+                                    text = _("Cancel"),
+                                    callback = function()
+                                    UIManager:close(boxInput)
+                                    end,
+                                },
+                                {
+                                    text = _("Change box"),
+                                    callback = function()
+                                    local box_input = boxInput:getInputText() or ""
+                                    UIManager:close(boxInput)
+                                    local fields = the_input:getFields()
+                                    UIManager:close(the_input)
+                                    table.remove(flashcard, tonumber(editingKey))
+                                    guardar(flashcard, DATA_PATH)
+                                    addFlashcard(fields[1],fields[2],box_input)
+                                    local popup = InfoMessage:new({
+                                        text = _(fields[1] .. "\n" .. fields[2]),
+                                    })
+                                    UIManager:show(popup)
+                                    end,
+                                },
+                            },
+                        },
+                    }
+                    UIManager:show(boxInput)
+                    boxInput:onShowKeyboard()
                 end,
             },
             --},
