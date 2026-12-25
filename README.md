@@ -1,5 +1,7 @@
 # Flashcards
 
+(Yet another) Flashcard plugin for KOReader.
+
 This plugin can:
 
 - Add flashcards
@@ -16,6 +18,8 @@ To download:
 - Move it to your ```koreader/plugins``` folder
 - Start KOReader and click on the Tools menu. You should find a menu called ```Flashcard Utilities``` on the second page.
 - Enjoy!
+
+This plugin would not be possible without [FourierTransformer's ```ftcsv```](https://github.com/FourierTransformer/ftcsv) and the KOReader community.
 
 [^1]: The txt file should follow some rules, this is: 1) That the file is called "import.txt", 2) That there's 3 fields: one that corresponds to the ```back```, another for the ```box``` value and another for the ```front``` [^2], and 3) That they are in the correct order separated by commas: ```back,box,front``` (this is because of ```ftcsv.lua``` organizing fields in alphabetical order).
 
