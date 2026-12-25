@@ -21,6 +21,9 @@ To download:
 
 This plugin would not be possible without [FourierTransformer's ```ftcsv```](https://github.com/FourierTransformer/ftcsv) and the KOReader community.
 
+Why is the plugin like this?
+It is loosely based on [this web comic](https://ncase.me/remember/) by nicky case
+
 [^1]: The txt file should follow some rules, this is: 1) That the file is called "import.txt", 2) That there's 3 fields: one that corresponds to the ```back```, another for the ```box``` value and another for the ```front``` [^2], and 3) That they are in the correct order separated by commas: ```back,box,front``` (this is because of ```ftcsv.lua``` organizing fields in alphabetical order).
 
 [^2]: It is recommended for ```box``` to always be 1
