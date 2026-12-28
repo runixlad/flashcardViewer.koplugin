@@ -4,7 +4,7 @@
 
 This plugin can:
 
-- Add flashcards
+- Add flashcards manually 
 - Edit them
 - Review them like a [Leitner box](https://en.wikipedia.org/wiki/Leitner_system)
 - Automatically import .txt files with flashcards on the ```koreader``` folder [^1] [^3]
